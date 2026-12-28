@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검증 결과와 로드맵 · 아침 브리핑</title><meta name="theme-color" content="#f9f9f5">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<style>:root{
+ color-scheme:light;
+ --ink:#152b43;--accent:#ad401c;--quiet:#435870;--rule:#c5cfd4;--soft:#f7f8f6;--green:#106755;
+ --body:clamp(24px,min(2.02vw,3.34vh),36px);
+ --gap:clamp(18px,3vw,64px);
+ --pad:clamp(34px,5.2vw,116px);
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,dd,dl{margin:0}
+body{background:var(--soft);color:var(--ink);font:500 var(--body)/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.036em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;letter-spacing:inherit;padding:0;border:none;background:none;text-decoration:none;cursor:pointer}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:.24em;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.sheet{width:100%;max-width:2250px;min-height:100vh;min-height:100svh;margin:auto;padding:0 var(--pad);display:grid;grid-template-rows:auto 1fr auto}
+.mast,.by,.brand,footer,.closeline{display:flex;align-items:center}
+.mast,.closeline{justify-content:space-between}
+.mast{padding:clamp(13px,2.5vh,32px) 0 clamp(12px,2.1vh,30px);border-bottom:2px solid var(--ink);line-height:1.15}
+.brand{font-size:1.12em;font-weight:800;gap:.44em;letter-spacing:-.045em}
+.brand svg{color:var(--accent);width:1.63em;height:1.28em}
+.by{gap:.67em;font-weight:650}
+.by span{width:1px;height:1em;background:#9aabb7}
+main{align-self:stretch;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(17px,3.1vh,48px);padding:clamp(16px,3.2vh,48px) 0}
+.hook,.finding{display:grid;grid-template-columns:1.72fr 1fr;align-items:center;gap:4.8vw}
+.eyeline{color:var(--accent);font-weight:740;margin-bottom:clamp(10px,1.7vh,24px)}
+h1{font-size:clamp(46px,min(5.23vw,8.8vh),104px);font-weight:810;line-height:1.09;letter-spacing:-.07em;text-wrap:balance}
+.dek{margin-top:clamp(10px,2vh,25px);font-weight:540;color:#304559;line-height:1.49;max-width:28em;text-wrap:pretty}
+.goal{border-left:1px solid var(--rule);padding-left:4.75vw;font-weight:680;line-height:1.35}
+.goalval{font-weight:800;color:var(--accent);white-space:nowrap;font-size:clamp(46px,min(4.8vw,8vh),90px);margin:clamp(5px,.95vh,16px) 0 clamp(10px,2.1vh,36px);line-height:1;letter-spacing:-.064em}
+.goalval strong{font-size:2.22em;margin-right:.07em;line-height:.93;letter-spacing:-.08em;font-variant-numeric:tabular-nums}
+.goalval em{font-size:.67em;font-weight:760;font-style:normal}
+.unmeasured{margin-top:.16em;color:var(--quiet);font-weight:500}
+table{border-spacing:0;width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule)}
+th,td{padding:clamp(5px,1vh,15px) 1.15vw;line-height:1.25;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:720}thead th{background:var(--ink);color:white;border:0;padding-block:clamp(7px,1.2vh,18px)}
+td:nth-child(2){color:var(--quiet)}tbody td:last-child{font-weight:650}
+footer{justify-content:space-between;gap:1em;line-height:1.15;padding:0 0 clamp(15px,2.8vh,44px);font-weight:690}
+footer>a,footer button{padding:.16em 0;display:inline-flex;gap:.5em;align-items:center}
+footer a span{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:1.16em;font-weight:500;line-height:1}
+.go{color:var(--accent)}
+.roadmap main{gap:clamp(17px,3.6vh,58px)}
+.finding{grid-template-columns:1.28fr 1fr;gap:3.2vw}
+.finding h1{font-size:clamp(44px,min(4.52vw,7.7vh),94px)}
+.scorepair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1vw;font-variant-numeric:tabular-nums;text-align:center}
+.scorepair div+div{color:var(--green);border-left:1px solid var(--rule)}
+.scorepair p{font-size:1.12em;font-weight:750;margin-bottom:.35em}
+.scorepair strong{font-size:clamp(94px,min(10.6vw,18vh),220px);line-height:.95;letter-spacing:-.078em;font-weight:780}
+.scorepair span{font-size:clamp(32px,min(3.3vw,5.75vh),60px);font-weight:610;letter-spacing:-.06em;margin-left:.2em}
+.remain{background:#e5edf3;display:flex;gap:1em;align-items:baseline;padding:clamp(12px,2vh,24px) 1.5vw;color:#203c57}
+.remain strong{flex:none}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.road article{border-top:3px solid var(--ink);padding-top:clamp(11px,2.1vh,29px)}
+.road h2{font-size:1em;font-weight:700;color:var(--accent)}
+.road h3{font-size:clamp(26px,min(2.42vw,4.1vh),48px);line-height:1.23;font-weight:770;letter-spacing:-.055em;margin:.34em 0 .35em}
+.road article p{color:#374c5d;line-height:1.45;max-width:17em}
+.roadmap footer{border-top:1px solid var(--rule);padding-top:clamp(12px,2.45vh,34px)}
+.proof{color:var(--quiet)}
+dialog{background:#fff;border:none;color:inherit;padding:clamp(22px,3vw,60px);max-height:94svh;width:min(94vw,1650px);max-width:none;box-shadow:0 18px 62px #0a233844;font-size:clamp(24px,1.72vw,32px)}
+dialog::backdrop{background:#0b1c32ab}
+dialog h2{font-weight:780;font-size:1.4em;line-height:1.15}
+dialog .close{font-weight:650;color:var(--accent)}
+dialog p{margin:.75em 0}
+.scroll{overflow:auto}
+.scores{min-width:855px;text-align:center}
+.scores td,.scores th{padding:.5em 0}
+.scores th:first-child{width:12%}
+.scores td.pass{color:#095b49}.scores td.flag{color:#a13413;font-weight:780;background:#fff1e6}
+dl>div{display:flex;align-items:baseline;margin-top:.57em}
+dt{min-width:3em;font-weight:740}
+dialog .muted{color:var(--quiet);margin-bottom:0}
+@media(min-width:981px) and (max-height:694px){
+ .mast{padding:11px 0 10px}.mast .brand{font-size:1em}
+ .sheet main{padding:14px 0;gap:12px}
+ .eyeline{margin-bottom:8px}
+ h1{font-size:clamp(42px,8vh,55px)}
+ .dek{margin-top:9px;line-height:1.33}
+ .goalval{margin:.1em 0 .2em}
+ th,td,thead th{padding-block:4px}
+ .sheet footer{padding:0 0 12px}
+ .roadmap footer{padding-top:10px}
+ .road article{padding-top:9px}
+ .road h3{margin:.17em 0}
+ .road article p{line-height:1.35}
+ .remain{padding:9px 1vw}
+}
+@media(max-width:1180px){
+ :root{--pad:3.9vw;--gap:2.45vw}
+ .hook,.finding{gap:2.9vw}
+ .goal{padding-left:3.1vw}
+ .wide{display:none}
+ .road h3{font-size:26px}
+ .road article p{letter-spacing:-.045em}
+}
+@media(max-width:980px){
+ :root{--pad:4.2vw}
+ .hook,.finding{grid-template-columns:1fr;gap:24px}
+ .goal{padding:17px 0 0;border:none;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .goalval{grid-column:2;grid-row:1/4;text-align:right;font-size:44px}
+ .wide{display:none}.road{grid-template-columns:1fr}.dek{max-width:none}.road article p{max-width:none}
+ .remain{display:block}.remain strong{display:block;margin-bottom:.25em}.goal p{margin:0}
+ .scorepair strong{font-size:86px}.finding h1,h1{font-size:clamp(39px,6.5vw,56px)}
+ .roadmap footer,footer{flex-wrap:wrap;gap:.8em}
+}
+@media(max-width:670px){
+ .mast{flex-wrap:wrap;gap:.55em}.by{gap:.4em}.goal{display:block}.goalval{text-align:left;margin:.25em 0}
+ .intro table,.intro thead,.intro tbody,.intro tr,.intro th,.intro td{display:block}
+ .intro thead{display:none}.intro th{background:var(--ink);color:white}.intro tr>*{padding:10px 12px}
+ .intro td::before{font-weight:750;margin-right:.42em}.intro td:nth-child(2)::before{content:"첫 샘플"}.intro td:last-child::before{content:"목표"}
+ .intro td{border:0}.sheet main{padding:24px 0;gap:26px}
+}
+@media print{
+ @page{size:landscape;margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer,dialog{display:none!important}.sheet{padding:0 3.3vw}main{padding-bottom:3vh}
+}
+@media(min-width:981px){
+ .roadmap main{gap:clamp(14px,2.8vh,40px);padding-block:clamp(13px,2.45vh,40px)}
+ .roadmap .dek{margin-top:1.65vh;line-height:1.4}
+ .roadmap .remain{line-height:1.3;padding-block:1.6vh}
+ .roadmap .road article{padding-top:1.6vh}
+ .roadmap .road h3{margin:.26em 0}
+ .roadmap .road article p{line-height:1.35}
+ .roadmap footer{padding-block:1.7vh 2.1vh}
+}
+@media(min-width:981px) and (max-height:640px){
+ main,.roadmap main{gap:9px;padding:11px 0}
+ .roadmap .dek{line-height:1.3;margin:7px 0 0}
+ .finding h1{font-size:43px}
+ .roadmap .road h3{margin:.14em 0}
+ .roadmap .road article{padding-top:7px}
+ .roadmap .road article p{line-height:1.27}
+ .roadmap footer{padding:9px 0}
+ .roadmap .remain{font-size:24px;padding-block:7px}
+ .scorepair strong{font-size:94px}
+ th,td,thead th{padding-block:3px}
+}
+</style></head>
+<body class="roadmap"><div class="sheet">
+<header class="mast"><div class="brand"><svg viewBox="0 0 32 25" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 18h30M5 22h22M16 2v4M5 6l2.5 2.5M27 6l-2.5 2.5M1.5 13l3 1m26-1-3 1"/><path d="M8 18a8 8 0 0 1 16 0" fill="currentColor"/></svg>Morning Brief</div><div class="by">아침 브리핑<span aria-hidden="true"></span>김도현</div></header>
+<main>
+<section class="finding">
+<div class="outcome"><p class="eyeline">같은 예시 10건으로 비교한 게시물 선별 결과</p>
+<h1>바로 쓸 수 있는 결과가<br>두 건 늘었습니다</h1>
+<p class="dek">파일을 바꿔도 계정과 키워드를 유지하자<br class="wide"> 무관한 글 4건이 빠졌습니다.</p>
+</div>
+<div class="scorepair" aria-label="수정 전 10건 중 7건, 수정 후 10건 중 9건 통과">
+<div><p>수정 전</p><strong>7</strong><span>/10</span></div>
+<div><p>수정 후</p><strong>9</strong><span>/10</span></div></div>
+</section>
+<p class="remain"><strong>남은 1건</strong><span>정답에 기준 시각보다 10분 늦은 글이 들어 있어 두 번 모두 ‘고침’으로 남겼습니다.</span></p>
+<section class="road" aria-label="개선 로드맵">
+<article><h2>일주일 뒤</h2><h3>파일 교체 때 설정 확인</h3><p>계정이나 키워드가 사라지면 실행 전에 알립니다.</p></article>
+<article><h2>한 달 뒤</h2><h3>정답의 작성 시각 점검</h3><p>기준 시각 뒤에 올라온 글을 채점 전에 걸러냅니다.</p></article>
+<article><h2>세 달 뒤</h2><h3>실제 선택 시간 측정</h3><p>후보 5~7건 중 읽을 글을 5분 안에 고르는지 봅니다.</p></article>
+</section></main><dialog id="eval" aria-labelledby="evaltitle"><div class="closeline"><h2 id="evaltitle">게시물 선별 평가</h2><form method="dialog"><button class="close">닫기</button></form></div>
+<p>같은 예시 10건을 두 번 실행했습니다. 그대로 쓸 수 있는 ‘맞음’만 통과로 셌습니다.</p>
+<div class="scroll"><table class="scores" aria-label="사례별 선별 평가 결과"><thead><tr><th>사례</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th><th scope="col">07</th><th scope="col">08</th><th scope="col">09</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">수정 전</th><td class="flag">고침</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="flag">틀림</td><td class="flag">틀림</td></tr><tr><th scope="row">수정 후</th><td class="flag">고침</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td></tr></tbody></table></div>
+<dl>
+<div><dt>09번</dt><dd>날씨 글과 다른 계정의 글이 빠져 발사체 시험 비행 소식만 남았습니다.</dd></div>
+<div><dt>10번</dt><dd>주제와 무관한 글 두 건이 빠지고 ‘새 게시물 없음’이 표시됐습니다.</dd></div>
+<div><dt>01번</dt><dd>17시 20분 기준인데 정답에 17시 30분 글이 있었습니다. 두 번 모두 ‘고침’으로 남겼습니다.</dd></div>
+</dl><p class="muted">Day 4 실습용 입력 기준입니다. 실시간 수집률과 요약 정확도는 별도 지표입니다.</p></dialog>
+<footer><a data-prev href="intro.html"><span aria-hidden="true">‹</span> 과제 소개</a><button class="proof" onclick="document.getElementById('eval').showModal()">사례별 채점표</button><a class="go" rel="noopener noreferrer" target="_blank" href="https://brief.aajoayo.com/">아침 브리핑 열기 <span aria-hidden="true">↗</span></a></footer>
+</div>
+<script>
+document.addEventListener("keydown",function(e){
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||document.querySelector("dialog[open]"))return;
+ const next=document.querySelector("[data-next]"),prev=document.querySelector("[data-prev]");
+ if(e.key==="ArrowRight" && next){e.preventDefault();next.click()}
+ if(e.key==="ArrowLeft" && prev){e.preventDefault();prev.click()}
+ if(e.key.toLowerCase()==="f"&&document.fullscreenEnabled){
+ e.preventDefault();(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}
+});
+</script></body></html>

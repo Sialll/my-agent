@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매일 아침 X 게시물 브리핑 · Day 5 현황판</title>
+<style>
+  :root {
+    --bg: #f4f4f1;
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #5b5b5b;
+    --line: #d8d8d2;
+    --accent: #1d4ed8;
+    --accent-soft: #e8efff;
+    --amber: #fde68a;
+    --amber-strong: #f2c46d;
+    --amber-ink: #7c2d12;
+    --gray: #eceef1;
+    --gray-ink: #3d434b;
+    --gray-line: #d3d7dc;
+    --font: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 40px 80px;
+  }
+
+  .hero {
+    padding: 36px 0 28px;
+    border-top: 6px solid var(--accent);
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+  }
+
+  .lead {
+    max-width: 920px;
+    margin: 0 0 30px;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.55;
+  }
+
+  .key-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 8px;
+  }
+
+  .key-head .label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .key-numbers {
+    margin: 0;
+    padding: 0 0 0 1.9em;
+    list-style: decimal;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .key-numbers li {
+    margin: 0;
+    padding: 18px 0 18px 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .key-numbers li::marker {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .key-numbers strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pipeline li {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .pipeline-step {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  .pipeline strong {
+    color: var(--ink);
+  }
+
+  .pipeline-sub {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  main {
+    display: block;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tab {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tab:hover {
+    background: var(--accent-soft);
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    border-left-color: #1e40af;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .tab-index {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab[aria-selected="true"] .tab-index {
+    color: #dbe6ff;
+  }
+
+  .panel {
+    min-width: 0;
+    padding: 6px 0 6px 4px;
+  }
+
+  .panel-head {
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sec-num {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: clamp(21px, 2.4vw, 27px);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .item-body {
+    min-width: 0;
+  }
+
+  .item-body p {
+    margin: 0 0 12px;
+    max-width: 980px;
+  }
+
+  .item-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .item-body h3 {
+    margin: 26px 0 10px;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .item-body h3:first-of-type {
+    margin-top: 22px;
+  }
+
+  .small {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .table-wrap {
+    margin: 4px -4px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .metrics-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .metrics-table th,
+  .metrics-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .roadmap-table {
+    min-width: 620px;
+  }
+
+  .blocked-table {
+    min-width: 560px;
+  }
+
+  .pipeline-table {
+    min-width: 720px;
+  }
+
+  caption {
+    caption-side: top;
+    padding: 0 0 8px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    width: 170px;
+    background: transparent;
+    font-weight: 400;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .metrics-table td.num {
+    white-space: nowrap;
+  }
+
+  .note-line {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .todo,
+  .status {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.92em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .todo {
+    border: 1px solid var(--amber-strong);
+    background: var(--amber);
+    color: var(--amber-ink);
+  }
+
+  .status.done {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .status.todo-status {
+    border: 1px solid var(--gray-line);
+    background: var(--gray);
+    color: var(--gray-ink);
+  }
+
+  .link-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link-list li {
+    margin: 0 0 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .link-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .link-list a {
+    font-size: 15px;
+  }
+
+  .link-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .link-list .small {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .check-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .check-list li {
+    position: relative;
+    margin: 0 0 8px;
+    padding: 9px 0 9px 22px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .check-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .personal-app {
+    margin: 22px 0 0;
+    padding: 18px 18px 20px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .personal-app h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+  }
+
+  .personal-app .tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border: 1px solid var(--gray-line);
+    border-radius: 999px;
+    background: var(--gray);
+    color: var(--gray-ink);
+    font-size: 11.5px;
+    font-weight: 400;
+    vertical-align: 2px;
+  }
+
+  .personal-app .check-list {
+    margin-top: 12px;
+  }
+
+  .site-footer {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .status-summary {
+    margin: 0 0 34px;
+    padding: 16px 0 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .status-summary-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .status-summary-head .label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .progress-total {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    height: 10px;
+    border: 1px solid var(--line);
+    background: var(--gray);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    display: block;
+    width: 80%;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .progress-days {
+    display: flex;
+    margin: 8px 0 0;
+  }
+
+  .progress-days span {
+    flex: 1 1 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .progress-days span.is-done {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .progress-days span:first-child {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .progress-days span:last-child {
+    text-align: right;
+  }
+
+  .status-summary p {
+    margin: 10px 0 0;
+    max-width: 900px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .status-summary strong {
+    color: var(--accent);
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  .dash-card {
+    min-width: 0;
+    padding: 18px 18px 20px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+
+  .dash-card > h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .dash-card .small {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .progress-list,
+  .next-list,
+  .help-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .progress-list li,
+  .next-list li,
+  .help-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .progress-list li:first-child,
+  .next-list li:first-child,
+  .help-list li:first-child {
+    border-top: 0;
+  }
+
+  .progress-list li:last-child,
+  .next-list li:last-child,
+  .help-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .progress-name {
+    flex: 1 1 auto;
+  }
+
+  .progress-count {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .next-lead {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .next-lead::before {
+    content: "다음 마일스톤 · ";
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .next-list li {
+    align-items: baseline;
+  }
+
+  .next-list .next-day {
+    flex: 0 0 auto;
+    min-width: 46px;
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-list .next-flag {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .help-list li {
+    align-items: center;
+  }
+
+  .help-list .help-name {
+    flex: 1 1 auto;
+  }
+
+  .help-list .todo {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .wrap {
+      padding: 30px 22px 64px;
+    }
+
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-direction: row;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 10px;
+      background: var(--bg);
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border-left: 1px solid transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+
+    .tab[aria-selected="true"] {
+      border-color: var(--accent);
+    }
+
+    .panel {
+      padding-top: 4px;
+    }
+
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .status-summary {
+      margin-bottom: 24px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    body {
+      font-size: 15px;
+    }
+
+    .wrap {
+      padding: 24px 16px 52px;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+
+    .key-numbers {
+      padding-left: 1.6em;
+    }
+
+    .key-numbers li {
+      padding: 14px 0;
+    }
+
+    .pipeline {
+      grid-template-columns: 1fr;
+    }
+
+    .pipeline li {
+      font-size: 13px;
+    }
+
+    tbody th {
+      width: 128px;
+    }
+
+    table {
+      font-size: 13px;
+    }
+
+    .metrics-table {
+      font-size: 11.5px;
+    }
+
+    .metrics-table th,
+    .metrics-table td {
+      padding: 7px 6px;
+    }
+
+    .pipeline-table {
+      min-width: 0;
+    }
+
+    .roadmap-table,
+    .blocked-table {
+      min-width: 0;
+    }
+
+    .progress-days span {
+      font-size: 11px;
+    }
+
+    .dash-card {
+      padding: 16px 14px 18px;
+    }
+
+    .next-lead {
+      font-size: 15px;
+    }
+  }
+
+  @media print {
+    .wrap {
+      max-width: none;
+      padding: 0;
+    }
+
+    .tabs {
+      display: none !important;
+    }
+
+    .panel {
+      display: block !important;
+      padding: 0 0 24px;
+      break-inside: avoid;
+    }
+
+    .panel[hidden] {
+      display: block !important;
+    }
+
+    .panel-head {
+      break-after: avoid;
+    }
+
+    .dashboard-grid,
+    .status-summary,
+    .personal-app {
+      break-inside: avoid;
+    }
+
+    .pipeline {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pipeline-table,
+    .metrics-table,
+    .roadmap-table,
+    .blocked-table {
+      min-width: 0;
+      font-size: 10.5px;
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+    }
+  }
+
+  .metrics-table td.num,
+  .metrics-table th.num {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .metrics-table td:nth-child(2) {
+    text-align: left;
+  }
+
+  table th,
+  table td {
+    overflow-wrap: anywhere;
+  }
+
+  .pipeline strong {
+    margin-right: 6px;
+  }
+
+  @media screen and (max-width: 600px) {
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      overflow: visible;
+    }
+
+    .tab {
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+    }
+
+    .metrics-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .metrics-table,
+    .metrics-table tbody,
+    .metrics-table tr,
+    .metrics-table td,
+    .metrics-table th {
+      display: block;
+      width: 100%;
+    }
+
+    .metrics-table tr {
+      margin: 0 0 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .metrics-table th,
+    .metrics-table td {
+      display: block;
+      width: auto;
+      padding: 4px 0;
+      border: 0;
+      text-align: left;
+      font-size: 14px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .metrics-table th {
+      padding: 0 0 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .metrics-table td:nth-child(2)::before,
+    .metrics-table td:nth-child(3)::before,
+    .metrics-table td:nth-child(4)::before,
+    .metrics-table td:nth-child(5)::before {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .metrics-table td:nth-child(2)::before { content: "지금 값 · "; }
+    .metrics-table td:nth-child(3)::before { content: "목표 값 · "; }
+    .metrics-table td:nth-child(4)::before { content: "재는 방법 · "; }
+    .metrics-table td:nth-child(5)::before { content: "점수 · "; }
+    .metrics-table tbody tr>th,.metrics-table tbody tr>td{width:auto!important;max-width:none!important;text-align:left!important;font-size:14px!important;white-space:normal!important}
+    .tabs .tab{min-width:0;white-space:normal;line-height:1.4;display:flex;align-items:center;gap:5px;border-radius:10px;padding:9px 8px}
+  }
+@media screen and (max-width:600px){.metrics-table caption{display:block;width:100%;text-align:left;white-space:normal}.metrics-table thead{clip-path:inset(50%)} .table-wrap{margin-right:0}}
+  .hero .key-head{display:flex;gap:10px 24px;align-items:baseline;flex-wrap:wrap}
+  .hero .key-head nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:650}
+  .hero .key-head nav a{border-bottom:1px solid var(--accent)}
+  .link-list a{overflow-wrap:anywhere}
+  .panel .item-body>.note-line{max-width:100%}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">김도현 현황판 · Day 5 · 2026.12.28</p>
+    <h1>매일 아침 X 게시물 브리핑</h1>
+    <p class="lead">키워드로 뉴스를 찾아 출처를 비교하고, 공개 X 글과 관련된 공식 발표를 확인합니다. 더 읽고 싶은 기사나 Solar 요약은 보관함에 저장할 수 있습니다.</p>
+
+    <div class="key-head">
+      <span class="label">발표 바로가기</span>
+      <nav aria-label="발표 화면"><a href="talk/intro.html">과제 소개</a><a href="https://sialll.github.io/my-agent/app/" target="_blank" rel="noopener noreferrer">앱 실행 ↗</a><a href="talk/roadmap.html">검증 결과와 로드맵</a></nav>
+    </div>
+    <ol class="key-numbers">
+      <li><strong>예시 10건 중 9건 통과</strong> 파일을 바꿔도 계정과 키워드를 유지하자 바로 쓸 수 있는 결과가 7건에서 9건으로 늘었습니다.</li>
+      <li><strong>한 번에 두 곳 검색</strong> ‘증시’로 즉시 조회해 일반 뉴스 3건과 네이버 뉴스 10건을 확인했습니다. 12월 28일 시연 기록입니다.</li>
+      <li><strong>5분 발표 준비</strong> 소개와 로드맵을 공개하고 새 키워드로 검색하는 시연을 준비했습니다.</li>
+    </ol>
+
+    <ol class="pipeline" aria-label="주제 설정부터 원문과 요약 저장까지 3단계">
+      <li><span class="pipeline-step">1</span><strong>입력</strong>관심 키워드 입력<span class="pipeline-sub">로그인 없이 저장하거나 즉시 조회</span></li>
+      <li><span class="pipeline-step">2</span><strong>정리</strong>일반 뉴스와 네이버 뉴스 비교<span class="pipeline-sub">Solar가 공식 자료를 선별하고 번역·요약</span></li>
+      <li><span class="pipeline-step">3</span><strong>확인</strong>X 글과 관련 공식 자료 대조<span class="pipeline-sub">X 글, 뉴스, 요약을 보관함에 따로 저장</span></li>
+    </ol>
+
+    <div class="status-summary">
+      <div class="status-summary-head">
+        <span class="label">진행 상황 요약</span>
+        <span class="progress-total">4 / 5 · 80%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" aria-valuetext="5단계 중 4단계 완료, 80%">
+        <span class="progress-fill"></span>
+      </div>
+      <div class="progress-days" aria-hidden="true">
+        <span class="is-done">Day 2</span><span class="is-done">Day 3</span><span class="is-done">Day 4</span><span class="is-done">Day 5</span><span>Day 6</span>
+      </div>
+      <p>Day 5까지 마쳤습니다. 다음은 <strong>Day 6 새 키워드로 진행하는 5분 발표</strong>입니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <div class="tabs" role="tablist" aria-label="현황판 항목">
+        <button type="button" class="tab" id="tab-task" role="tab" aria-controls="panel-task" aria-selected="true" tabindex="0">
+          <span class="tab-index">01</span>
+          <span>과제 한 줄</span>
+        </button>
+        <button type="button" class="tab" id="tab-status" role="tab" aria-controls="panel-status" aria-selected="false" tabindex="-1">
+          <span class="tab-index">02</span>
+          <span>지금과 목표</span>
+        </button>
+        <button type="button" class="tab" id="tab-roadmap" role="tab" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1">
+          <span class="tab-index">03</span>
+          <span>로드맵</span>
+        </button>
+        <button type="button" class="tab" id="tab-blocked" role="tab" aria-controls="panel-blocked" aria-selected="false" tabindex="-1">
+          <span class="tab-index">04</span>
+          <span>막힌 것과 도움이 필요한 것</span>
+        </button>
+        <button type="button" class="tab" id="tab-links" role="tab" aria-controls="panel-links" aria-selected="false" tabindex="-1">
+          <span class="tab-index">05</span>
+          <span>결과물 링크</span>
+        </button>
+        <button type="button" class="tab" id="tab-progress" role="tab" aria-controls="panel-progress" aria-selected="false" tabindex="-1">
+          <span class="tab-index">06</span>
+          <span>진행 상황·다음 할 일</span>
+        </button>
+      </div>
+
+      <div class="panels">
+        <section class="panel" id="panel-task" role="tabpanel" aria-labelledby="tab-task" tabindex="0">
+          <div class="panel-head">
+            <span class="sec-num">01</span>
+            <h2>과제 한 줄</h2>
+          </div>
+          <div class="item-body">
+            <p>우주 기술 소식을 챙기는 직장인이 아침마다 읽을 원문을 고를 수 있도록, 관심 주제의 기사와 공개 X 게시물에 관련 공식 자료를 연결합니다.</p>
+            <h3>왜 만들었나요?</h3>
+            <p>관심 있는 계정에도 일상 글이 올라옵니다. 주제만 검색하면 익숙하지 않은 계정의 글까지 섞입니다. 출처를 확인하려면 같은 키워드로 여러 곳을 검색해야 했습니다.</p>
+            <h3>한 번만 입력하면 무엇이 달라지나요?</h3>
+            <ul class="check-list">
+              <li>‘네이버 뉴스 함께 조회’를 켜고 ‘즉시 조회’를 누르면 일반 뉴스와 네이버 뉴스가 출처별로 나옵니다. 매일 보는 키워드는 그대로 남습니다.</li>
+              <li>공개 X 게시물은 확인 가능한 범위에서 반응 수치를 보여줍니다. 관련 기관 발표가 있으면 두 원문에서 같은 사건을 다루는지 직접 확인할 수 있습니다.</li>
+              <li>Solar는 별도로 찾은 기관 발표와 연구 자료를 골라 한국어로 요약합니다. 일반 기사나 요약을 저장하고 후속 추적을 켜면 다음에 보드를 열 때 관련 소식을 찾아볼 수 있습니다.</li>
+            </ul>
+            <p class="note-line">관련 발표가 있다는 표시만으로 X 글의 모든 주장이 확인되지는 않습니다. 원문에서 수치와 범위를 확인하세요.</p>
+            <p><a href="talk/intro.html">발표 첫 화면 보기</a>　<a href="https://brief.aajoayo.com/now" target="_blank" rel="noopener noreferrer">직접 키워드로 검색하기 ↗</a></p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" tabindex="0" hidden>
+          <div class="panel-head">
+            <span class="sec-num">02</span>
+            <h2>지금과 목표</h2>
+          </div>
+          <div class="item-body">
+            <p><strong>선별 기준을 수정한 효과</strong>　같은 10개 사례를 다시 돌리자 그대로 쓸 수 있는 결과가 7개에서 9개로 늘었습니다. <a href="talk/roadmap.html">발표 마지막 화면</a>의 ‘사례별 채점표’에서 판정을 확인할 수 있습니다.</p>
+            <div class="table-wrap">
+              <table class="metrics-table">
+                <caption>Day 4 · 2026.12.24 · 오전 선별 평가와 실제 서비스 운영 결과</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">지표</th>
+                    <th scope="col" class="num">지금 값</th>
+                    <th scope="col">목표 값</th>
+                    <th scope="col">재는 방법</th>
+                    <th scope="col" class="num">점수</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>브리핑 선별</strong></th>
+                    <td class="num">설정을 유지하니 사례 09·10에서 조건에 맞지 않는 글 4개가 빠졌어요.</td>
+                    <td>계정·주제·시간 조건에 맞는 글만 표시하고, 없으면 ‘새 게시물 없음’ 안내</td>
+                    <td>같은 10건을 두 번 실행해 기대 답과 확인 기준을 모두 충족한 건만 세요.</td>
+                    <td class="num">1차 <strong>7/10</strong><br>2차 <strong>9/10</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">08:00 정리·08:30~09:00 완료 보고</th>
+                    <td class="num">실습 08:35 완료, 맥 09:12 저장, 도메인 09:35 공개. 완료 보고 수신은 미확인</td>
+                    <td><strong>08:00</strong> 정리 시작, <strong>08:30~09:00</strong> 완료 후 보고</td>
+                    <td>시작·완료 시각 기록, 차이 <strong>30~60분</strong> 계산. 09:00 초과 시 실패·재시도 사유 기록</td>
+                    <td class="num">미채점</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">원문 링크 항상 첨부·추가/과장 없음</th>
+                    <td class="num">첫 샘플 2/2, 다음 샘플 4/4에 링크 표시. 추가 주장과 과장은 첫 샘플에서 미측정</td>
+                    <td>링크 누락 0, 추가 주장 0, 과장/추측 0</td>
+                    <td>항목마다 원문 링크 1개 이상 확인 후 원문 대조, 추가/과장 체크리스트 3개</td>
+                    <td class="num">미채점</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">'확인 필요' 표시·판단 시간</th>
+                    <td class="num">첫 샘플 2/2, 다음 샘플 4/4에 표시. 실제 판단 시간은 아직 미측정</td>
+                    <td>표시 누락 0, 판단 5분 이내, 5~7개</td>
+                    <td>표시 유무 세기, 5~7개 확인 후 5분 내 선택 시간 측정, 휴대폰 스크롤 3회</td>
+                    <td class="num">미채점</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            
+
+            <div class="personal-app">
+              <h3>공개 서비스 확인 기록</h3>
+              <ul class="check-list">
+                <li><strong>12월 24일</strong>　조회한 X 게시물 26건 중 5건은 작성자와 발췌문을 원문과 대조했습니다. 이날 아침판은 09:35에 공개됐습니다.</li>
+                <li><strong>12월 25일</strong>　Solar가 공식 자료 후보 13건에서 5건을 골라 요약했습니다. 같은 후보를 다시 요청했을 때는 기존 요약을 재사용했습니다.</li>
+                <li><strong>12월 28일</strong>　‘증시’를 입력한 뒤 ‘즉시 조회’ 한 번으로 일반 뉴스 3건과 네이버 뉴스 10건을 확인했습니다. 검색 시각에 따라 결과가 달라집니다.</li>
+              </ul>
+            </div>
+            <p class="note-line">9/10은 같은 예시를 다시 실행한 점수예요. 실시간 검색 건수는 조회 시각에 따라 달라져요. X 글과 개인 알림은 Solar에 보내지 않고, 같은 주제로 찾은 공식 자료를 요약해요.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+          <div class="panel-head">
+            <span class="sec-num">03</span>
+            <h2>로드맵</h2>
+          </div>
+          <div class="item-body">
+            <p>전체 5단계 가운데 4단계를 마쳤습니다. Day 6에는 처음 받은 입력의 결과와 선별 평가 근거를 보여드립니다.</p>
+            <div class="table-wrap">
+              <table class="roadmap-table">
+                <caption>Day 2~6 계획과 상태</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">목표</th>
+                    <th scope="col">확인할 것</th>
+                    <th scope="col">상태</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Day 2 주제와 에이전트 팀</th>
+                    <td>주제·팀 구성</td>
+                    <td><span class="status done">완료</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Day 3 브리핑 두 번 실행·재검수</th>
+                    <td>첫·새 샘플 비교, 단일 파일 확인</td>
+                    <td><span class="status done">완료</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Day 4 채점하고 고치기</th>
+                    <td>10개 사례를 다시 채점해 7/10에서 9/10으로 개선. 도메인에 X 조회, Solar 편집, 보관함 배포</td>
+                    <td><span class="status done">완료</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Day 5 GitHub에 올리고 발표 준비</th>
+                    <td>앱 소스와 수업 자료를 분리하고 현황판, 발표 화면 두 장, 앱 연결 페이지 공개</td>
+                    <td><span class="status done">완료</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Day 6 발표</th>
+                    <td>과제 소개 1분, 새 입력 시연 3분, 검증 결과와 로드맵 1분</td>
+                    <td><span class="status todo-status">예정</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        </section>
+
+        <section class="panel" id="panel-blocked" role="tabpanel" aria-labelledby="tab-blocked" tabindex="0" hidden>
+          <div class="panel-head">
+            <span class="sec-num">04</span>
+            <h2>막힌 것과 도움이 필요한 것</h2>
+          </div>
+          <div class="item-body">
+            <p><strong>Day 5에 확인한 문제</strong>　같은 검색어라도 출처가 답하는 시각과 검색 기간이 달라 결과가 달라질 수 있습니다.</p>
+            <h3>입력 과정에서 바꾼 점</h3>
+            <ul class="check-list">
+              <li>네이버 뉴스를 별도로 요청하던 단계를 줄였습니다. 함께 조회할지 입력창에서 고르고, 결과는 일반 뉴스와 별도로 봅니다.</li>
+              <li>한 번만 궁금한 주제를 검색해도 기존 관심사가 바뀌지 않도록 ‘즉시 조회’와 ‘저장하고 바로 조회’를 구분했습니다.</li>
+              <li>검색처가 느리면 최근 수집 자료와 확인 시각을 표시합니다. 자료가 없을 때와 연결이 지연될 때를 구분합니다.</li>
+            </ul>
+            <h3>아직 확인할 점</h3>
+            <p>새 키워드에 일치하는 X 글이나 공식 자료가 없을 수 있습니다. 시연에서는 실제 검색 결과와 이전 실행 기록을 구분합니다. 같은 입력 10건에서 확인한 개선이 새 입력에도 이어지는지, 실제로 글을 고르는 데 몇 분이 걸리는지는 더 확인해야 합니다.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" tabindex="0" hidden>
+          <div class="panel-head">
+            <span class="sec-num">05</span>
+            <h2>결과물 링크</h2>
+          </div>
+          <div class="item-body">
+            <h3>5분 발표</h3><ul class="link-list"><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="talk/intro.html">과제 소개 ↗</a><div class="small">사용자와 아침에 겪는 불편, 첫 샘플과 목표</div></li><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="https://sialll.github.io/my-agent/app/">앱 실행 ↗</a><div class="small">운영 중인 아침 브리핑의 뉴스 검색 화면으로 연결</div></li><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="talk/roadmap.html">검증 결과와 로드맵 ↗</a><div class="small">게시물 선별 전후와 사례별 채점표</div></li></ul><h3>GitHub와 공개 서비스</h3><ul class="link-list"><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="https://sialll.github.io/my-agent/">공개 현황판 ↗</a><div class="small">https://sialll.github.io/my-agent/</div></li><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="https://github.com/Sialll/my-agent">수업 자료 저장소 ↗</a><div class="small">https://github.com/Sialll/my-agent</div></li><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="https://github.com/Sialll/morning-briefing">아침 브리핑 소스 코드 ↗</a><div class="small">Cloudflare Workers 소스와 테스트, 사용 가이드</div></li><li><a class="link-name" target="_blank" rel="noopener noreferrer" href="https://brief.aajoayo.com/">실제 서비스 ↗</a><div class="small">이슈 보드와 아침판, 원문과 후속 소식 확인</div></li></ul><p class="note-line">공개 키워드로 시연해 주세요. ‘네이버 뉴스 함께 조회’를 선택하면 검색어를 네이버에도 보냅니다. 보관함과 관심사는 각 브라우저에 저장합니다.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+          <div class="panel-head">
+            <span class="sec-num">06</span>
+            <h2>진행 상황·다음 할 일</h2>
+          </div>
+          <div class="item-body">
+            <p>2026년 12월 28일 기준으로 Day 2부터 Day 5까지 완료했습니다. 다음은 Day 6 발표입니다.</p>
+            <div class="dashboard-grid">
+              <section class="dash-card" aria-labelledby="progress-title">
+                <h3 id="progress-title">진행 상황</h3>
+                <p class="progress-total">4 / 5 · 80%</p>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" aria-valuetext="5단계 중 4단계 완료, 80%">
+                  <span class="progress-fill"></span>
+                </div>
+                <ul class="progress-list">
+                  <li><span class="status done">완료</span><span class="progress-name">Day 2 주제와 에이전트 팀</span></li>
+                  <li><span class="status done">완료</span><span class="progress-name">Day 3 브리핑 두 번 실행·재검수</span></li>
+                  <li><span class="status done">완료</span><span class="progress-name">Day 4 채점하고 고치기</span></li>
+                  <li><span class="status done">완료</span><span class="progress-name">Day 5 GitHub에 올리고 발표 준비</span></li>
+                  <li><span class="status todo-status">예정</span><span class="progress-name">Day 6 발표</span></li>
+                </ul>
+              </section>
+
+              <section class="dash-card" aria-labelledby="next-title">
+                <h3 id="next-title">다음 마일스톤</h3>
+                <p class="next-lead">Day 6 프로젝트 발표</p>
+                <ol class="next-list">
+                 <li><span class="next-day">1분</span>사용자와 성공 기준</li>
+                 <li><span class="next-day">3분</span>현장에서 받은 키워드로 검색</li>
+                 <li><span class="next-day">1분</span>선별 결과와 다음 계획</li>
+                </ol>
+              </section>
+
+              <section class="dash-card" aria-labelledby="help-title">
+                <h3 id="help-title">다음 검증</h3>
+                <p class="small">처음 접한 주제에서도 설정이 유지되는지 살펴봅니다. 읽을 글을 고르는 실제 시간도 측정할 예정입니다.</p>
+              </section>
+            </div>
+            <p class="note-line">80%는 전체 수업 일정 5단계 중 완료한 비율입니다. 9/10은 별도로 진행한 게시물 선별 실습 결과입니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>2026.12.28 · Day 5　김도현　아침 브리핑</p>
+  </footer>
+</div>
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"] [role="tab"]'));
+    var panels = tabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    });
+
+    function selectTab(index, moveFocus) {
+      index = (index + tabs.length) % tabs.length;
+      tabs.forEach(function (tab, i) {
+        var selected = i === index;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+      if (moveFocus) {
+        tabs[index].focus();
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        selectTab(i, false);
+      });
+
+      tab.addEventListener('keydown', function (event) {
+        var key = event.key;
+        var next = null;
+
+        if (key === 'ArrowRight' || key === 'ArrowDown') {
+          next = i + 1;
+        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+          next = i - 1;
+        } else if (key === 'Home') {
+          next = 0;
+        } else if (key === 'End') {
+          next = tabs.length - 1;
+        }
+
+        if (next !== null) {
+          event.preventDefault();
+          selectTab(next, true);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
