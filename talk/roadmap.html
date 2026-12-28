@@ -142,26 +142,26 @@ dialog .muted{color:var(--quiet);margin-bottom:0}
 <main>
 <section class="finding">
 <div class="outcome"><p class="eyeline">게시물 선별 실습 10건</p>
-<h1>파일을 다시 열어도<br>검색 조건이 남습니다</h1>
-<p class="dek">계정과 키워드를 유지하니 09번과 10번에서<br class="wide"> 엉뚱한 글이 두 건씩 빠졌습니다.</p>
+<h1>실습 파일을 열어도<br>검색 조건이 유지됩니다</h1>
+<p class="dek">예제에서 실습 파일로 바꿀 때 설정이 지워지던 문제를 고쳤습니다.<br class="wide"> 09번과 10번에서 조건에 맞지 않는 글이 두 건씩 빠졌습니다.</p>
 </div>
 <div class="scorepair" aria-label="수정 전 10건 중 7건, 수정 후 10건 중 9건 통과">
 <div><p>수정 전</p><strong>7</strong><span>/10</span></div>
 <div><p>수정 후</p><strong>9</strong><span>/10</span></div></div>
 </section>
-<p class="remain"><strong>남은 1건</strong><span>정답에 기준보다 10분 늦은 글이 있어 두 번 다 ‘고침’으로 기록했습니다.</span></p>
+<p class="remain"><strong>남은 1건</strong><span>01번 정답에는 마감 10분 뒤에 올라온 글이 있었습니다. 앱은 두 번 모두 이 글을 제외했습니다.</span></p>
 <section class="road" aria-label="개선 로드맵">
-<article><h2>일주일 뒤</h2><h3>설정이 사라지면 알림</h3><p>새 파일을 열 때 계정과 키워드가 남아 있는지 확인합니다.</p></article>
-<article><h2>한 달 뒤</h2><h3>작성 시각 자동 확인</h3><p>기준 시각보다 늦게 올라온 글을 채점 전에 걸러냅니다.</p></article>
-<article><h2>세 달 뒤</h2><h3>5분이면 충분한지 확인</h3><p>후보 5~7건을 보여 주고 읽을 글을 고르는 시간을 잽니다.</p></article>
+<article><h2>일주일 뒤</h2><h3>검색 조건이 사라지면 알리기</h3><p>파일을 열 때 계정이나 키워드가 비어 있으면 알려 줍니다.</p></article>
+<article><h2>한 달 뒤</h2><h3>글이 올라온 시각 확인하기</h3><p>마감 후에 올라온 글이 정답에 섞여 있으면 채점 전에 표시합니다.</p></article>
+<article><h2>세 달 뒤</h2><h3>읽을 글을 고르는 시간 재기</h3><p>사용자가 5~7건 중 읽을 글을 5분 안에 고르는지 확인합니다.</p></article>
 </section></main><dialog id="eval" aria-labelledby="evaltitle"><div class="closeline"><h2 id="evaltitle">게시물 선별 평가</h2><form method="dialog"><button class="close">닫기</button></form></div>
-<p>같은 사례 10건을 두 번 돌렸습니다. 손볼 곳이 없어 ‘맞음’을 받은 경우만 통과입니다.</p>
+<p>수정 전후에 같은 사례 10건을 채점했습니다. ‘맞음’만 통과로 셌습니다.</p>
 <div class="scroll"><table class="scores" aria-label="사례별 선별 평가 결과"><thead><tr><th>사례</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th><th scope="col">07</th><th scope="col">08</th><th scope="col">09</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">수정 전</th><td class="flag">고침</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="flag">틀림</td><td class="flag">틀림</td></tr><tr><th scope="row">수정 후</th><td class="flag">고침</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td><td class="pass">맞음</td></tr></tbody></table></div>
 <dl>
-<div><dt>09번</dt><dd>세 건 중 날씨 글과 다른 계정의 글이 빠졌습니다. 시험 비행 소식만 남았습니다.</dd></div>
-<div><dt>10번</dt><dd>주제와 무관한 두 건이 빠지자 ‘새 게시물 없음’이 떴습니다.</dd></div>
-<div><dt>01번</dt><dd>기준 시각은 17시 20분인데 정답에 17시 30분 글이 있었습니다. 앱은 이 글을 빼서 두 번 다 ‘고침’으로 기록했습니다.</dd></div>
-</dl><p class="muted">Day 4에 게시물을 고르는 기능만 채점했습니다. 실시간 수집률과 요약 정확도는 이 점수에 포함되지 않습니다.</p></dialog>
+<div><dt>09번</dt><dd>다른 계정의 글 한 건과 주제에서 벗어난 글 한 건을 제외하니 시험 비행 소식만 남았습니다.</dd></div>
+<div><dt>10번</dt><dd>두 건 모두 주제와 관련이 없어 앱이 ‘새 게시물 없음’으로 표시했습니다.</dd></div>
+<div><dt>01번</dt><dd>17시 20분까지 올라온 글을 고르는 문제였습니다. 정답에는 17시 30분에 올라온 글도 있었습니다. 앱은 이 글을 제외했고, 두 번 모두 ‘고침’으로 기록했습니다.</dd></div>
+</dl><p class="muted">Day 4에는 게시물을 조건에 맞게 골랐는지만 채점했습니다. 실시간 수집률과 요약 정확도는 평가하지 않았습니다.</p></dialog>
 <footer><a data-prev href="intro.html"><span aria-hidden="true">‹</span> 과제 소개</a><button class="proof" onclick="document.getElementById('eval').showModal()">사례별 채점표</button><a class="go" rel="noopener noreferrer" target="_blank" href="https://brief.aajoayo.com/">아침 브리핑 열기 <span aria-hidden="true">↗</span></a></footer>
 </div>
 <script>
